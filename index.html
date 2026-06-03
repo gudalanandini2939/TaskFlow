@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="animated-bg"></div>
+
+  <div class="container" id="container">
+
+    <div class="form-box login">
+      <h2>Sign In</h2>
+      <input type="text" placeholder="Username">
+      <input type="password" placeholder="Password">
+      <a href="#">Forgot Password?</a>
+      <button type="button" class="login-btn" id="loginBtn">Sign In</button>
+    </div>
+
+    <div class="form-box register">
+      <h2>Create Account</h2>
+      <input type="text" placeholder="Username">
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Password">
+      <button type="button" class="login-btn" id="registerBtn">Create Account</button>
+    </div>
+
+    <div class="toggle-box">
+      <div class="toggle-panel toggle-left">
+        <h1>Build better habits ✨</h1>
+        <p>
+          Plan your day, track progress,
+          and stay one step ahead.
+        </p>
+        <button type="button" class="outline-btn" id="showRegisterBtn">
+          Create Account
+        </button>
+      </div>
+
+      <div class="toggle-panel toggle-right">
+        <h1>Welcome back, achiever! 🚀</h1>
+        <p>
+          Your tasks are waiting.
+          Let's make today productive.
+        </p>
+        <button type="button" class="outline-btn" id="showLoginBtn">
+          Sign In
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const container = document.getElementById("container");
+
+    document.getElementById("showRegisterBtn").addEventListener("click", () => {
+      container.classList.add("active");
+    });
+
+    document.getElementById("showLoginBtn").addEventListener("click", () => {
+      container.classList.remove("active");
+    });
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      window.location.href = "dashboard.html";
+    });
+
+    document.getElementById("registerBtn").addEventListener("click", () => {
+      window.location.href = "dashboard.html";
+    });
+  </script>
+
+</body>
+</html>

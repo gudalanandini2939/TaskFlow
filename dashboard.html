@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <div class="dashboard-bg"></div>
+
+  <nav class="navbar">
+    <div class="logo">
+      <h2>TaskFlow</h2>
+      <span>Productivity Dashboard</span>
+    </div>
+
+    <div class="nav-right">
+      <input type="text" id="searchTask" placeholder="Search your tasks...">
+
+      <button class="theme-btn" id="themeToggle">🌙</button>
+
+      <button class="profile-btn" id="profileBtn">
+        Profile
+      </button>
+    </div>
+  </nav>
+
+  <section class="welcome">
+    <div>
+      <h1 id="welcomeTitle">Welcome Back, Nandini 👋</h1>
+      <p>Stay focused, finish your tasks, and track your daily progress beautifully.</p>
+    </div>
+
+    <div class="score-box">
+      <span>Productivity Score</span>
+      <h2 id="productivityScore">0%</h2>
+    </div>
+  </section>
+
+  <div class="progress-section">
+    <div class="progress-info">
+      <h3>Task Progress</h3>
+      <span id="progressText">0 of 0 tasks completed</span>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <section class="stats">
+    <div class="card">
+      <h3>Total Tasks</h3>
+      <p id="totalTasks">0</p>
+    </div>
+
+    <div class="card">
+      <h3>Pending</h3>
+      <p id="pendingTasks">0</p>
+    </div>
+
+    <div class="card">
+      <h3>Completed</h3>
+      <p id="completedTasks">0</p>
+    </div>
+
+    <div class="card">
+      <h3>High Priority</h3>
+      <p id="highPriorityTasks">0</p>
+    </div>
+  </section>
+
+  <section class="tasks">
+    <div class="section-header">
+      <h2>Today's Tasks</h2>
+      <button id="addTaskBtn">+ Add Task</button>
+    </div>
+
+    <div id="taskList" class="task-list"></div>
+
+    <div id="emptyState" class="empty-state">
+      <h3>📝 No tasks available</h3>
+      <p>Click "+ Add Task" to create your first task.</p>
+    </div>
+  </section>
+
+  <div class="task-popup" id="taskPopup">
+    <div class="popup-content">
+      <h2>Add New Task</h2>
+
+      <input type="text" id="taskTitle" placeholder="Task Title">
+
+      <textarea id="taskDescription" placeholder="Task Description"></textarea>
+
+      <input id="taskDate" type="date">
+
+      <div class="quick-dates">
+        <button type="button" id="todayBtn">Today</button>
+        <button type="button" id="tomorrowBtn">Tomorrow</button>
+        <button type="button" id="nextWeekBtn">Next Week</button>
+      </div>
+
+      <select id="taskPriority">
+        <option>Low Priority</option>
+        <option>Medium Priority</option>
+        <option>High Priority</option>
+      </select>
+
+      <div class="popup-buttons">
+        <button id="saveTask">Add Task</button><button id="clearAllBtn">🗑 Clear All</button>
+        <button id="closePopup">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-section">
+    <section class="deadlines">
+      <h2>Upcoming Deadlines</h2>
+      <ul id="deadlineList"></ul>
+    </section>
+
+    <section class="activity">
+      <h2>Recent Activity</h2>
+      <ul id="activityList"></ul>
+    </section>
+  </div>
+
+  <div class="profile-modal" id="profileModal">
+    <div class="profile-card">
+      <button class="close-profile" id="closeProfile">×</button>
+      <h2>👤 Nandini</h2>
+      <p>TaskFlow User</p>
+
+      <div class="profile-stats">
+        <div>
+          <span id="profileTotal">0</span>
+          <small>Total</small>
+        </div>
+
+        <div>
+          <span id="profileCompleted">0</span>
+          <small>Completed</small>
+        </div>
+
+        <div>
+          <span id="profileScore">0%</span>
+          <small>Score</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
