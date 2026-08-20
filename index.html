@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TaskFlow Login</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
@@ -14,18 +14,31 @@
 
     <div class="form-box login">
       <h2>Sign In</h2>
-      <input type="text" placeholder="Username">
-      <input type="password" placeholder="Password">
+
+      <input type="email" id="loginEmail" placeholder="Email" />
+      <input type="password" id="loginPassword" placeholder="Password" />
+
       <a href="#">Forgot Password?</a>
-      <button type="button" class="login-btn" id="loginBtn">Sign In</button>
+
+      <p class="message" id="loginMessage"></p>
+
+      <button type="button" class="login-btn" id="loginBtn">
+        Sign In
+      </button>
     </div>
 
     <div class="form-box register">
       <h2>Create Account</h2>
-      <input type="text" placeholder="Username">
-      <input type="email" placeholder="Email">
-      <input type="password" placeholder="Password">
-      <button type="button" class="login-btn" id="registerBtn">Create Account</button>
+
+      <input type="text" id="registerName" placeholder="Username" />
+      <input type="email" id="registerEmail" placeholder="Email" />
+      <input type="password" id="registerPassword" placeholder="Password" />
+
+      <p class="message" id="registerMessage"></p>
+
+      <button type="button" class="login-btn" id="registerBtn">
+        Create Account
+      </button>
     </div>
 
     <div class="toggle-box">
@@ -55,7 +68,18 @@
   </div>
 
   <script>
+    const API_AUTH_URL = "http://localhost:5000/api/auth";
+
     const container = document.getElementById("container");
+
+    const loginEmail = document.getElementById("loginEmail");
+    const loginPassword = document.getElementById("loginPassword");
+    const registerName = document.getElementById("registerName");
+    const registerEmail = document.getElementById("registerEmail");
+    const registerPassword = document.getElementById("registerPassword");
+
+    const loginMessage = document.getElementById("loginMessage");
+    const registerMessage = document.getElementById("registerMessage");
 
     document.getElementById("showRegisterBtn").addEventListener("click", () => {
       container.classList.add("active");
@@ -65,12 +89,77 @@
       container.classList.remove("active");
     });
 
-    document.getElementById("loginBtn").addEventListener("click", () => {
-      window.location.href = "dashboard.html";
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      loginMessage.textContent = "";
+
+      if (!loginEmail.value || !loginPassword.value) {
+        loginMessage.textContent = "Please enter email and password";
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_AUTH_URL}/login`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: loginEmail.value,
+            password: loginPassword.value,
+          }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          loginMessage.textContent = data.message || "Login failed";
+          return;
+        }
+
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+
+        window.location.href = "dashboard.html";
+      } catch (error) {
+        loginMessage.textContent = "Server not connected";
+      }
     });
 
-    document.getElementById("registerBtn").addEventListener("click", () => {
-      window.location.href = "dashboard.html";
+    document.getElementById("registerBtn").addEventListener("click", async () => {
+      registerMessage.textContent = "";
+
+      if (!registerName.value || !registerEmail.value || !registerPassword.value) {
+        registerMessage.textContent = "Please fill all fields";
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_AUTH_URL}/register`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            name: registerName.value,
+            email: registerEmail.value,
+            password: registerPassword.value,
+          }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          registerMessage.textContent = data.message || "Registration failed";
+          return;
+        }
+
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+
+        window.location.href = "dashboard.html";
+      } catch (error) {
+        registerMessage.textContent = "Server not connected";
+      }
     });
   </script>
 

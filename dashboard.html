@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TaskFlow Dashboard</title>
-  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="dashboard.css" />
 </head>
 <body>
 
@@ -17,19 +17,19 @@
     </div>
 
     <div class="nav-right">
-      <input type="text" id="searchTask" placeholder="Search your tasks...">
+      <input type="text" id="searchTask" placeholder="Search your tasks..." />
 
       <button class="theme-btn" id="themeToggle">🌙</button>
 
-      <button class="profile-btn" id="profileBtn">
-        Profile
-      </button>
+      <button class="profile-btn" id="profileBtn">Profile</button>
+
+      <button class="profile-btn" id="logoutBtn">Logout</button>
     </div>
   </nav>
 
   <section class="welcome">
     <div>
-      <h1 id="welcomeTitle">Welcome Back, Nandini 👋</h1>
+      <h1 id="welcomeTitle">Welcome Back 👋</h1>
       <p>Stay focused, finish your tasks, and track your daily progress beautifully.</p>
     </div>
 
@@ -88,13 +88,13 @@
 
   <div class="task-popup" id="taskPopup">
     <div class="popup-content">
-      <h2>Add New Task</h2>
+      <h2 id="popupTitle">Add New Task</h2>
 
-      <input type="text" id="taskTitle" placeholder="Task Title">
+      <input type="text" id="taskTitle" placeholder="Task Title" />
 
       <textarea id="taskDescription" placeholder="Task Description"></textarea>
 
-      <input id="taskDate" type="date">
+      <input id="taskDate" type="date" />
 
       <div class="quick-dates">
         <button type="button" id="todayBtn">Today</button>
@@ -103,13 +103,13 @@
       </div>
 
       <select id="taskPriority">
-        <option>Low Priority</option>
-        <option>Medium Priority</option>
-        <option>High Priority</option>
+        <option value="Low">Low Priority</option>
+        <option value="Medium">Medium Priority</option>
+        <option value="High">High Priority</option>
       </select>
 
       <div class="popup-buttons">
-        <button id="saveTask">Add Task</button><button id="clearAllBtn">🗑 Clear All</button>
+        <button type="button" id="saveTask">Add Task</button>
         <button id="closePopup">Cancel</button>
       </div>
     </div>
@@ -130,7 +130,7 @@
   <div class="profile-modal" id="profileModal">
     <div class="profile-card">
       <button class="close-profile" id="closeProfile">×</button>
-      <h2>👤 Nandini</h2>
+      <h2 id="profileName">👤 User</h2>
       <p>TaskFlow User</p>
 
       <div class="profile-stats">
@@ -149,6 +149,8 @@
           <small>Score</small>
         </div>
       </div>
+
+      <button class="profile-btn" id="profileLogoutBtn">Logout</button>
     </div>
   </div>
 
